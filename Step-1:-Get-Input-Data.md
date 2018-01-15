@@ -1,4 +1,4 @@
-#Images
+# Images
 ## Types of images
 Cascades use two different types of images, negative images and positive images. Positive images are images which have your object in them, while negative images are pictures of anything except your object. Both negative and positive images should be taken in a variety of lightings, scales, and poses. While they can be saved in most commonly used formats, .bmp images seem to reduce training time, so the image converter program in the misc tools folder can optionally be used to turn your images to .bmp form.
 ## Number of images

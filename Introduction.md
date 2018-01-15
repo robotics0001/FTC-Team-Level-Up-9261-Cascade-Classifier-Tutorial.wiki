@@ -14,3 +14,4 @@ Haar cascades are the most accurate, but also the slowest. They work by finding 
 I'll write this soon
 
 ## HOG cascades
+I'll write this soon

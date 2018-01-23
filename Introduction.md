@@ -10,8 +10,20 @@ Haar cascades are the most accurate, but also the slowest. They work by finding 
 
 ![](https://docs.opencv.org/3.3.0/haar.png)
 
+### Haar Cascades in FTC
+In my experience, running haar cascades on FTC legal phones like the Moto G2 does work, but is EXTREMELY slow. You should use them if you really need the extra accuracy boost that they give you.
+
 ## LBP cascades
-I'll write this soon
+LBP stands for local binary patterns. Like its name suggests, LBP classifiers do a binary calculation on groups of pixels, and use the values produced by the calculation to find features. LBP cascades produce more false positives than haar and HOG cascades, but are also significantly faster. The reason for this speed difference is partially because of the method each classifier uses to calculate features. Haar classifiers use floating point math to calculate features, while LBP cascades use integer math. This quality also makes then much faster to train, reducing training times from weeks to hours.
+Below is a comparison of haar cascade feature calculation (top) to LBP feature calculation (bottom)
+
+<img src="https://docs.opencv.org/3.3.0/visualisation_video.png" width="460">
+
+### LBP cascades in FTC
+In my opinion, LBP cascades are the best type of cascade to use for FTC. They have extremely low training times, run at high fps (for opencv) on FTC legal phones, and require less training parameters. While haar cascades are more accurate, they often take weeks to train, making them hard to experiment with. Also, they run at much slower speeds. Our team is currently getting around 7 FPS with our jewel LBP cascade (This is a lot for opencv). Previously in the season, we attempted to use a haar cascade on our phone. It ran at 0.25 FPS (This is very slow, even for opencv). It is possible to train a LBP cascade that is as good as a haar cascade, it just requires some experimentation with parameters.
 
 ## HOG cascades
-I'll write this soon
+HOG stands for histogram of oriented gradients. I have absolutely zero experience with HOG cascades. From what I've read on the internet, HOG cascades are used with Latent SVM detectors to create very accurate object classifiers. HOG cascades, however, do not work in real time, which is a major problem for any applications in robotics.
+
+### HOG cascades in FTC (?)
+I have never heard of someone using a HOG cascade in FTC, due to its slow speed. I can't think of any uses for it in any FTC challenge, but it is possible that there will be a use for it someday.

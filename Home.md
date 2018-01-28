@@ -1,1 +1,1 @@
-Welcome to the FTC-Team-Level-Up-9261-Cascade-Classifier-Tutorial wiki!
+To learn about what cascade classifiers are, the different types of cascade classifiers, and the advantages and drawbacks of each in FTC, go to the introduction page. If you just want to skip right to the tutorial, go to Step 1: Getting Input Data. If you have a problem with any part of the tutorial, check

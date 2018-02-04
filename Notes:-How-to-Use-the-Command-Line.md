@@ -1,10 +1,10 @@
-### Folder Navigation
+# Folder Navigation
 When you start the command line, you will be in the C:\Users\<username> directory. The "C:" means that you are on the computer, and the "Users\<username>" means that you are on your account. Each of these lines (except C:) represents a folder. So C:\Users\bob means that you are in the bob folder, which is inside the user folder, which is on your computer. The backslashes are used to separate folder names from each other. This string of folder names and backslashes is called a path. To change which folder you are in on the command line, use the "cd" command. The "cd" command stands for change directory. It allows you to easily move into and out of folders on your computer. For example, to go to bob's desktop from C:\Users\bob, we would type ```cd Desktop``` into the command line. The command line then should say that you are located in C:\Users\bob\Desktop. To move out of a directory, you use the command ```cd ..``` If bob used this command on his desktop, he would change back to C:\Users\bob. Filepaths are basically just paths that lead to files. For example, if bob has a txt file on his desktop called testing.txt, the absolute filepath (see section below) to that file would be C:\Users\bob\Desktop\testing.txt
 ## Absolute Filepaths
 An absolute filepath is the absolute location of a file. It starts from the root directory (C:) and goes all the way to your file.
 ## Relative Filepaths
 Relative filepaths are filepaths based on your current location. For example, if, bob was already on his desktop and wanted to reference his testing.txt file, he could use the path "testing.txt". This is because the computer already knows where bob is located, and so it saves you the time it would take to type in that part of the path
-### Running programs
+# Running programs
 ## Running exe files
 Running exe files on the command line is simple, just enter their absolute or relative paths, followed by whatever arguments you want. For example, if bob wanted to run an exe file called "not_a_virus.exe" which takes one argument, "not_suspicious", he would run ```<absolute or relative path to not_a_virus.exe> --not_suspicious=true```
 ## Running python programs

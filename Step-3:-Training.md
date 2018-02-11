@@ -1,4 +1,4 @@
-Now the part you've all been waiting for... TRAINING A CASCADE CLASSIFIER!!!!
+Now the part you've all been waiting for... TRAINING YOUR OWN CASCADE CLASSIFIER!!!!
 
 ### A note on parameters
 I do not know what all of these parameters do. Here is a list of the parameters that I do not know what to do with and will not be covering:-weightTrimRate <weight_trim_rate = 0.95>, -maxDepth <max_depth_of_weak_tree = 1>, and -maxWeakCount <max_weak_tree_count = 100>.
@@ -6,7 +6,7 @@ I do not know what all of these parameters do. Here is a list of the parameters 
 If anyone reading this knows what these do, send me an e-mail and I will add them to the tutorial.
 # The opencv_traincascade function: Parameters
 #### -data <cascade_dir_name>
-This is the folder where opencv_traincascade will store your cascade's stages, parameters, and final result.
+This is the folder where opencv_traincascade will store your cascade's stages, parameters, and final result. The folder used for that in the training arena is the classifier directory
 #### -vec <vec_file_name>
 This is the path to your .vec file that you are using to train the cascade
 #### -bg <background_file_name>
@@ -47,3 +47,13 @@ I have heard that Logitboost is similar in its results to Gentle Adaboost, but I
 This is the minimum chance that a stage will correctly identify a positive image as positive. I usually set this value to 0.999, but the default would also likely work.
 #### -maxFalseAlarmRate <max_false_alarm_rate = 0.5>
 This is the maximum fraction of false alarms each stage will have. While 0.5 (50%) seems high, it is actually fine because all you need is for each stage to have a better than guessing chance to correctly identify the object, as the accuracy will increase exponentially per stage.
+### Haar-Only Parameters
+Haar cascades have one extra parameter, while HOG and LBP cascades have no extra parameters
+#### -mode <BASIC(default) | CORE | ALL
+BASIC will use only "upright" Haar features and ALL will use both upright and 45 degree rotated features. I was unable to find any documentation on what the CORE setting does.
+## Readjusting Parameters
+Sometimes, when you test the cascade, it will either give you too many false positives or too many false negatives. To deal with the issue of false negatives, you can either feed it more positive training data, or you can retrain it with a reduced number of negatives per stage. To solve the problem of false negatives, you can captures each false negative image and retrain the cascade using those false positives as some of your background pictures (see notes about taking pictures with OpenCV on the FTC app).
+## After entering the command
+After you enter the command, it should start training the various stages. This will take a very long time. It should print a table containing the stage number (at the top), the feature number, the hit rate, and the false alarm rate.
+## After the Cascade Classifier is Generated
+Once the training is complete, the cascade classifier will be in the classifier folder with a large amount of other .xml files. Copy it into the trained_cascades folder. You have now trained a cascade classifier!

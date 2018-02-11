@@ -1,4 +1,4 @@
-Now the part you've all been waiting for... TRAINING YOUR OWN CASCADE CLASSIFIER!!!! All you have left to do is run the opencv_traincascade.exe tool with the correct parameters!
+All you have left to do is run the opencv_traincascade.exe tool with the correct parameters! You have almost trained your own cascade classifier!
 
 ### A note on parameters
 I do not know what all of these parameters do. Here is a list of the parameters that I do not know what to do with and will not be covering:-weightTrimRate <weight_trim_rate = 0.95>, -maxDepth <max_depth_of_weak_tree = 1>, and -maxWeakCount <max_weak_tree_count = 100>.

@@ -35,11 +35,15 @@ This is the width value you used while creating your .vec file.
 This is the width value you used while creating your .vec file.
 #### -bt <{DAB, RAB, LB, GAB(default)}>
 This is the boosting algorithm that will be applied to the cascade classifier. The options for this are the Discrete Adaboost (DAB) algorithm, the Real Adaboost (RAB) algorithm, the Gentle Adaboost (GAB) algorithm, and the Logitboost (LB) algorithm.
-##### Discrete Adaboost
-The Discrete Adaboost algorithm is the simplest boosting algorithm of the four. While using the cascade classifier
-  [-minHitRate <min_hit_rate> = 0.995>]
-  [-maxFalseAlarmRate <max_false_alarm_rate = 0.5>]
-  [-weightTrimRate <weight_trim_rate = 0.95>]
-  [-maxDepth <max_depth_of_weak_tree = 1>]
-  [-maxWeakCount <max_weak_tree_count = 100>]
-## 
+##### ----- Discrete Adaboost
+The Discrete Adaboost algorithm is the simplest boosting algorithm of the four. When the cascade classifier tries to detect an object, it sorts the output of each stage into two discrete groups, negatives and positives. While the other three boosting algorithms are generally better than Discrete Adaboost, it sometimes surpasses their accuracy when the max_depth parameter is increased. I have not messed around with this boosting algorithm or the max_depth parameter, so I leave this for you to experiment with.
+##### ----- Real Adaboost
+Real Adaboost is similar to Discrete Adaboost, except that instead of sorting detection into negative and positive classes, it gives each detection a probability of being negative or positive. I have had trouble using Real Adaboost, but if you can get it to work, it is definitely good to experiment with.
+##### ----- Gentle Adaboost
+Gentle Adaboost is one of the most popular boosting techniques. It is essentially the same as Real Adaboost, except that it tries to make sure the probabilities do not become overweighted because of random chance.
+##### ----- LogitBoost
+I have heard that Logitboost is similar in its results to Gentle Adaboost, but I have not personally used it and have found very little documentation about how it works.
+#### -minHitRate <min_hit_rate> = 0.995>
+This is the minimum chance that a stage will correctly identify a positive image as positive. I usually set this value to 0.999, but the default would also likely work.
+#### -maxFalseAlarmRate <max_false_alarm_rate = 0.5>
+This is the maximum fraction of false alarms each stage will have. While 0.5 (50%) seems high, it is actually fine because all you need is for each stage to have a better than guessing chance to correctly identify the object, as the accuracy will increase exponentially per stage.

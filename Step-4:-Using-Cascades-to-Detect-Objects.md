@@ -119,7 +119,7 @@ yourcasade.detectMultiScale(inputImage,boundingBoxes);
 ```
 boundingBoxes now contains the bounding boxes of each detected object. To interact with each one, in this case drawing them to the screen, convert it to an array and loop through each rectangle, as shown in this example:
 ```java
- for(Rect box: boxes.toArray()) {
+ for(Rect box: boundingBoxes.toArray()) {
             Imgproc.rectangle(draw,new Point(box.x,box.y), new Point(box.x+box.width,box.y+box.height),new Scalar(0,0,0),5);
 }
 ```

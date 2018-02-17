@@ -1,1 +1,1 @@
-Thanks to my team, 9261 Level Up, for letting me spend so much time working on this. And also thanks to whoever made the mergevec tool.
+Thanks to my team, 9261 Level Up, for letting me spend so much time working on this. And also thanks to whoever made the mergevec tool, Botcats for their tutorial for installing OpenCV, and the person on the OpenCV question forum for providing the code to load cascade classifiers into objects on Android.

@@ -56,4 +56,4 @@ Sometimes, when you test the cascade, it will either give you too many false pos
 ## After entering the command
 After you enter the command, it should start training the various stages. This will take a very long time. It should print a table containing the stage number (at the top), the feature number, the hit rate, and the false alarm rate.
 ## After the Cascade Classifier is Generated
-Once the training is complete, the cascade classifier will be in the classifier folder with a large amount of other .xml files. Copy it into the trained_cascades folder. You have now trained a cascade classifier!
+Once the training is complete, the cascade classifier will be in the classifier folder with a large amount of other .xml files (hint: it is called cascade.xml). Copy it into the trained_cascades folder. You have now trained a cascade classifier!
